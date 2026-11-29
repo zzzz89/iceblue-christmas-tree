@@ -1,0 +1,18 @@
+﻿{
+  "name": "iceblue-christmas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs --watch",
+    "start": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/great-vibes": "5.2.8",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

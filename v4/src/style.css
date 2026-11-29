@@ -1,0 +1,39 @@
+:root{color-scheme:dark;--ice:#d4edff;--mono:"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:#030911}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ice)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#code{position:absolute;left:3.2vw;top:9vh;height:79vh;width:clamp(235px,31vw,540px);pointer-events:none;overflow:hidden;color:var(--code-plain);opacity:0;font:clamp(9px,.89vw,14px)/1.68 var(--mono);mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.25) calc(var(--code-top)*.36),#000 var(--code-top),#000 var(--code-bottom),rgba(0,0,0,.25) calc(100% - (100% - var(--code-bottom))*.36),transparent),linear-gradient(90deg,#000 var(--code-right),rgba(0,0,0,.26) calc(100% - (100% - var(--code-right))*.38),transparent);mask-composite:intersect}
+.code-track{position:absolute;inset:0 0 auto;will-change:transform,opacity}
+.code-page{white-space:pre;padding-bottom:1.68em}
+.code-row{height:1.68em;display:flex;align-items:baseline;position:relative}
+.code-row::before{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,transparent,var(--code-highlight) 13%,transparent 85%);transition:opacity .22s linear}
+.code-row.active::before{opacity:1}
+#code .line-no{color:var(--code-line-number);flex:0 0 3.6em;text-align:right;padding-right:1.27em}
+.code-keyword{color:var(--code-keyword)}.code-function{color:var(--code-function)}.code-variable{color:var(--code-variable)}
+.code-string{color:var(--code-string)}.code-number{color:var(--code-number)}.code-comment{color:var(--code-comment)}
+#greeting{position:absolute;bottom:6.5vh;right:2.7vw;width:31vw;text-align:right;opacity:0;pointer-events:none;text-shadow:0 0 24px #62bcff66,0 0 6px #99deff37}
+#greeting h1{font:400 clamp(33px,4.12vw,79px)/1.05 "Great Vibes","Kunstler Script",cursive;overflow-wrap:anywhere;margin:0;color:#e8f6ff}
+#greeting p{font:400 clamp(11px,1.05vw,17px)/1.3 "Songti SC",SimSun,serif;letter-spacing:.52em;margin:10px 1.2vw 0 0;color:#bacee5;overflow-wrap:anywhere}
+nav{position:absolute;right:max(2.1vw,env(safe-area-inset-right));top:max(2.8vh,env(safe-area-inset-top));display:flex;gap:4px}
+button,select,input{font:inherit;color:inherit}
+button{border:1px solid #9acaff1c;border-radius:6px;background:#061323a3;cursor:pointer}
+nav button{width:36px;height:34px;font:15px var(--mono);color:#bacde5}
+button:hover,button:focus-visible,button[aria-expanded=true]{border-color:#9acaff6c;background:#102641}
+:focus-visible{outline:1px solid #b0e7ff;outline-offset:3px}
+#preferences{position:absolute;right:2.1vw;top:calc(2.8vh + 43px);width:min(260px,89vw);padding:15px;display:grid;gap:8px;border:1px solid #89b8f236;border-radius:8px;background:#061223ed;box-shadow:0 12px 40px #0009}
+#preferences label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#preferences input:not([type=checkbox]),select{width:100%;min-width:0;background:#09192b;border:1px solid #9acaff40;border-radius:4px;padding:4px 6px}
+#preferences select{width:auto}
+#preferences .file-label{display:block}
+#preferences button{padding:5px}
+#playback{position:absolute;left:5.25vw;bottom:5vh;display:flex;align-items:center;gap:12px;color:#99b9d6;font:11px var(--mono)}
+#phase{min-width:6.5em}#timestamp{font-variant-numeric:tabular-nums}
+#position{appearance:none;width:clamp(75px,11vw,185px);height:3px;background:#81baff4b;accent-color:#bddfff;cursor:pointer}
+#position::-webkit-slider-thumb{appearance:none;width:8px;height:8px;background:#cbeaff;border-radius:50%}
+#feedback{position:absolute;left:50%;top:12%;transform:translateX(-50%);text-align:center;pointer-events:none;background:#040d18da;border-radius:6px;padding:7px 12px}
+#feedback:empty{display:none}
+@media(max-width:720px){#code{left:3vw;top:15vh;height:48vh;width:43vw;font-size:8px}#greeting{right:5vw;bottom:12vh;width:90vw;text-align:center}#greeting h1{font-size:clamp(36px,10vw,68px)}#greeting p{margin-right:0}#playback{left:5vw;bottom:4vh}nav{right:4vw}}
+@media(max-height:500px) and (min-width:721px){#greeting{bottom:8vh}#greeting h1{font-size:clamp(24px,4vw,61px)}}

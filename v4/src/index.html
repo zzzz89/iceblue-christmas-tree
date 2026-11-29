@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030911">
+<link rel="icon" href="data:,">
+<title>冰蓝圣诞 · Merry Christmas</title>
+<!-- CSS -->
+</head>
+<body>
+<main id="experience" aria-label="冰蓝三维粒子圣诞树">
+  <canvas id="scene" aria-label="拖动旋转，滚轮缩放"></canvas>
+  <div id="code" aria-hidden="true"><div id="code-scroll"></div></div>
+  <section id="greeting" aria-label="圣诞祝福">
+    <h1 id="greeting-en">Merry Christmas</h1>
+    <p id="greeting-cn">圣诞快乐</p>
+  </section>
+  <div id="hud">
+    <nav aria-label="播放控制">
+      <button id="replay" type="button" title="重播 (R)" aria-label="重播">↻</button>
+      <button id="pause" type="button" title="暂停 / 继续 (空格)" aria-label="暂停">Ⅱ</button>
+      <button id="code-toggle" type="button" title="切换代码 (C)" aria-label="切换代码" aria-pressed="true">&lt;/&gt;</button>
+      <button id="fullscreen" type="button" title="全屏 (F)" aria-label="全屏">⛶</button>
+      <button id="settings" type="button" title="设置" aria-label="设置" aria-expanded="false">···</button>
+    </nav>
+    <section id="preferences" aria-label="播放设置" hidden>
+      <label>画质<select id="quality"><option value="auto">自动</option><option value="2">高</option><option value="1">中</option><option value="0">低</option></select></label>
+      <label>自动运镜<input id="auto-camera" type="checkbox" checked></label>
+      <label for="en">英文祝福</label><input id="en" type="text" maxlength="55" value="Merry Christmas">
+      <label for="cn">中文祝福</label><input id="cn" type="text" maxlength="40" value="圣诞快乐">
+      <label class="file-label">选择本地音乐<input id="music" type="file" accept="audio/*"></label>
+      <button id="music-toggle" type="button" hidden>暂停音乐</button>
+      <button id="hide-controls" type="button">隐藏控件（H 恢复）</button>
+    </section>
+    <div id="playback">
+      <output id="phase" for="position"></output>
+      <input id="position" type="range" min="0" max="20" step="0.01" value="0" aria-label="开场进度">
+      <output id="timestamp" for="position">00:00</output>
+    </div>
+  </div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+</main>
+<!-- SCRIPT -->
+</body>
+</html>
